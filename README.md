@@ -8,28 +8,28 @@ O projeto consiste em uma aplicação web em página única (`index.html`) com i
 
 ### Principais Funcionalidades Implementadas
 * **Navbar fixa e menu mobile:** navegação por âncoras (*Serviços*, *Por que ter um site?*, *Modelos*, *Como Funciona*, *Sobre*), botão de orçamento rápido e menu responsivo para telas menores[cite: 2].
-* **Seção Hero:** apresentação da proposta de valor, selos de destaque (*100% Adaptado p/ Celular*, *Direto*, *Rápido*) e *mockup* ilustrativo de navegador[cite: 2].
-* **Catálogo de Serviços:** cards detalhando *Landing Pages de Alta Conversão*, *Sites Institucionais Completos* e *Otimização, Mobile & Publicação*[cite: 2].
-* **Seção de Diferenciais:** comparativo estratégico sobre ter um site próprio além das redes sociais (*Vendedor 24 Horas*, *Autoridade no Google*, *Velocidade Extrema*, *Direto no WhatsApp*)[cite: 2].
-* **Vitrine de Modelos com Filtro:** filtragem por categoria (*Todos*, *Saúde & Estética*, *Comércio Local*, *Serviços & Consultoria*) e modal interativo com detalhes de cada modelo e link direto para WhatsApp[cite: 2].
-* **Processo de Criação (4 passos):** explicação do fluxo de trabalho do briefing até a publicação[cite: 2].
-* **Sobre & Formulário Gerador de WhatsApp:** apresentação do autor (**Pedro Dutra**) e formulário que monta uma mensagem personalizada com nome, empresa e tipo de projeto para abrir o WhatsApp[cite: 2].
-* **Animações de rolagem (`reveal`) e botão flutuante do WhatsApp:** feedback visual suave durante a navegação[cite: 2].
+* **Seção Hero:** apresentação da proposta de valor, selos de destaque (*100% Adaptado p/ Celular*, *Direto*, *Rápido*) e *mockup* ilustrativo de navegador.
+* **Catálogo de Serviços:** cards detalhando *Landing Pages de Alta Conversão*, *Sites Institucionais Completos* e *Otimização, Mobile & Publicação*.
+* **Seção de Diferenciais:** comparativo estratégico sobre ter um site próprio além das redes sociais (*Vendedor 24 Horas*, *Autoridade no Google*, *Velocidade Extrema*, *Direto no WhatsApp*).
+* **Vitrine de Modelos com Filtro:** filtragem por categoria (*Todos*, *Saúde & Estética*, *Comércio Local*, *Serviços & Consultoria*) e modal interativo com detalhes de cada modelo e link direto para WhatsApp.
+* **Processo de Criação (4 passos):** explicação do fluxo de trabalho do briefing até a publicação.
+* **Sobre & Formulário Gerador de WhatsApp:** apresentação do autor (**Pedro Dutra**) e formulário que monta uma mensagem personalizada com nome, empresa e tipo de projeto para abrir o WhatsApp.
+* **Animações de rolagem (`reveal`) e botão flutuante do WhatsApp:** feedback visual suave durante a navegação.
 
 ## Tecnologias e Recursos Utilizados
 
-* **HTML5:** estrutura semântica da página e metadados (`meta description`, `viewport`, `scroll-smooth`)[cite: 2].
-* **CSS3:** estilos customizados (`glassmorphism`, gradiente em texto, grade de fundo, animação de pulso e transições de entrada)[cite: 2].
-* **Tailwind CSS (via CDN):** estilização utilitária, responsividade e configuração de paleta personalizada (`dark`, `brand`) e sombras[cite: 2].
-* **JavaScript (Vanilla JS):** controle do menu mobile, rolagem suave compensando o cabeçalho fixo, filtro de modelos, abertura/fechamento de modal (com suporte a `ESC` e clique fora), geração dinâmica de URL do WhatsApp e animação `reveal` ao rolar[cite: 2].
-* **Google Fonts:** tipografias `Inter` e `Plus Jakarta Sans`[cite: 2].
-* **SVG Inline:** logotipo circular da pantera negra e ícones da interface[cite: 2].
+* **HTML5:** estrutura semântica da página e metadados (`meta description`, `viewport`, `scroll-smooth`).
+* **CSS3:** estilos customizados (`glassmorphism`, gradiente em texto, grade de fundo, animação de pulso e transições de entrada).
+* **Tailwind CSS (via CDN):** estilização utilitária, responsividade e configuração de paleta personalizada (`dark`, `brand`) e sombras.
+* **JavaScript (Vanilla JS):** controle do menu mobile, rolagem suave compensando o cabeçalho fixo, filtro de modelos, abertura/fechamento de modal (com suporte a `ESC` e clique fora), geração dinâmica de URL do WhatsApp e animação `reveal` ao rolar.
+* **Google Fonts:** tipografias `Inter` e `Plus Jakarta Sans`.
+* **SVG Inline:** logotipo circular da pantera negra e ícones da interface.
 
 ## Como Executar ou Visualizar
 
 1. Baixe ou clone este repositório para o seu computador.
 2. Abra o arquivo `index.html` diretamente em qualquer navegador moderno (ou utilize a extensão *Live Server* no VS Code para recarregamento automático).
-3. Como o projeto utiliza Tailwind CSS e fontes via CDN, é necessária conexão com a internet para carregar os estilos externos (há *fallbacks* configurados para imagens caso falhem)[cite: 2].
+3. Como o projeto utiliza Tailwind CSS e fontes via CDN, é necessária conexão com a internet para carregar os estilos externos (há *fallbacks* configurados para imagens caso falhem).
 
 ## O Que Posso Fazer e Expandir Neste Projeto (Tipos de Código e Evoluções)
 
@@ -55,6 +55,6 @@ Por ser um projeto modular e escalável, ele pode evoluir em diferentes frentes 
 ## Autor
 
 **Pedro Henrique Dutra Gama**  
-Estudante de Técnico em Desenvolvimento de Sistemas e criador da **Panther Studio**[cite: 1, 2].
-* **Localização:** Paulista / Recife — PE, Brasil[cite: 1, 2]
-* **E-mail:** Pdutra488@gmail.com[cite: 1]
+Estudante de Técnico em Desenvolvimento de Sistemas e criador da **Panther Studio**.
+* **Localização:** Paulista / Recife — PE, Brasil
+* **E-mail:** Pdutra488@gmail.com
