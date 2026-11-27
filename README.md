@@ -18,7 +18,7 @@ O projeto consiste em uma aplicação web em página única (`index.html`) com i
 
 ## Tecnologias e Recursos Utilizados
 
-* **HTML5:** estrutura semântica da página e metadados (`meta description`, `viewport`, `scroll-smooth`)[cite: 2].
+* **HTML5:** estrutura semântica da página e metadados (`meta description`, `viewport`, `scroll-smooth`)
 * **CSS3:** estilos customizados (`glassmorphism`, gradiente em texto, grade de fundo, animação de pulso e transições de entrada).
 * **Tailwind CSS (via CDN):** estilização utilitária, responsividade e configuração de paleta personalizada (`dark`, `brand`) e sombras.
 * **JavaScript (Vanilla JS):** controle do menu mobile, rolagem suave compensando o cabeçalho fixo, filtro de modelos, abertura/fechamento de modal (com suporte a `ESC` e clique fora), geração dinâmica de URL do WhatsApp e animação `reveal` ao rolar.
