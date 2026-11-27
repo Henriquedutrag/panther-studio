@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panther Studio | Criação de Landing Pages e Sites Profissionais</title>
+    <meta name="description" content="Transforme visitantes em clientes com Landing Pages e Sites Institucionais modernos, rápidos e focados em conversão. Por Pedro Dutra.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#060911',
+                            900: '#090d16',
+                            800: '#0f172a',
+                            700: '#1e293b',
+                        },
+                        brand: {
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            glow: '#22d3ee',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 25px -5px rgba(6, 182, 212, 0.35)',
+                        'neon-strong': '0 0 35px -3px rgba(6, 182, 212, 0.55)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos customizados para efeitos visuais e animações suaves */
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Fundo com grade tecnológica sutil */
+        .bg-tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+        }
+
+        /* Gradiente de texto vibrante */
+        .text-gradient {
+            background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #60a5fa 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism para cards */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px -10px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Animação de aparição ao rolar a página */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulso suave no botão do WhatsApp */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.3); opacity: 0; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #22c55e;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-tech-grid antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-dark-900/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo Exclusivo Panther Studio (Estilo Emblema Circular Inspirado no GitHub) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 flex items-center justify-center">
+                        <!-- Brilho de fundo no hover -->
+                        <div class="absolute inset-0 bg-cyan-500/20 rounded-full blur-md group-hover:bg-cyan-400/40 transition-all"></div>
+                        <!-- SVG da Pantera Negra em Emblema Circular -->
+                        <svg viewBox="0 0 100 100" class="w-11 h-11 relative z-10 drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Círculo externo estilo emblema GitHub com borda ciano -->
+                            <circle cx="50" cy="50" r="46" fill="#06b6d4" fill-opacity="0.15" stroke="#06b6d4" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="41" fill="#090d16"/>
+                            
+                            <!-- Silhueta da Pantera Negra emergindo da base do círculo -->
+                            <path d="M27 86 C27 72, 31 61, 35 53 L28 33 C27 29, 31 27, 35 31 L42 38 C47 36.5, 53 36.5, 58 38 L65 31 C69 27, 73 29, 72 33 L65 53 C69 61, 73 72, 73 86 C66 90, 58 92, 50 92 C42 92, 34 90, 27 86 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+                            
+                            <!-- Detalhe interno da cabeça/focinho -->
+                            <path d="M38 56 L44 65 L50 67 L56 65 L62 56" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                            
+                            <!-- Olhos aguçados de pantera em ciano brilhante -->
+                            <path d="M36 47 L45 50 L39 52 Z" fill="#22d3ee"/>
+                            <path d="M64 47 L55 50 L61 52 Z" fill="#22d3ee"/>
+                            
+                            <!-- Nariz estilizado -->
+                            <path d="M47 59 L53 59 L50 63 Z" fill="#38bdf8"/>
+                            
+                            <!-- Cauda curva estilizada na lateral (toque icônico) -->
+                            <path d="M27 78 C17 75, 14 63, 21 56 C24 53, 22 49, 18 51 C10 56, 11 79, 27 84" stroke="#06b6d4" stroke-width="3.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white leading-none">
+                            PANTHER <span class="text-cyan-400">STUDIO</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-slate-400 font-medium mt-0.5">
+                            Web &amp; Landing Pages
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#servicos" class="hover:text-cyan-400 transition-colors">Serviços</a>
+                    <a href="#diferenciais" class="hover:text-cyan-400 transition-colors">Por que ter um site?</a>
+                    <a href="#portfolio" class="hover:text-cyan-400 transition-colors">Modelos</a>
+                    <a href="#processo" class="hover:text-cyan-400 transition-colors">Como Funciona</a>
+                    <a href="#sobre" class="hover:text-cyan-400 transition-colors">Sobre</a>
+                </nav>
+
+                <!-- Botão CTA Header -->
+                <div class="hidden sm:flex items-center">
+                    <a href="https://wa.me/5581993876217?text=Ol%C3%A1%21%20Vi%20o%20portf%C3%B3lio%20da%20Panther%20Studio%20e%20gostaria%20de%20um%20or%C3%A7amento." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-dark-950 font-bold text-sm shadow-neon transition-all transform hover:scale-105">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        Solicitar Orçamento
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#servicos" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-slate-700/50 hover:text-cyan-400 font-medium">Serviços</a>
+            <a href="#diferenciais" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-slate-700/50 hover:text-cyan-400 font-medium">Por que ter um site?</a>
+            <a href="#portfolio" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-slate-700/50 hover:text-cyan-400 font-medium">Modelos Demonstrativos</a>
+            <a href="#processo" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-slate-700/50 hover:text-cyan-400 font-medium">Como Funciona</a>
+            <a href="#sobre" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-slate-700/50 hover:text-cyan-400 font-medium">Sobre &amp; Contato</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5581993876217?text=Ol%C3%A1%21%20Vi%20o%20portf%C3%B3lio%20da%20Panther%20Studio%20e%20gostaria%20de%20um%20or%C3%A7amento." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="block w-full text-center py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-dark-950 font-bold">
+                    Falar no WhatsApp Agora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Luzes decorativas de fundo -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Texto Principal -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        Sites modernos, rápidos e feitos para vender
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] text-white leading-[1.15] tracking-tight mb-6">
+                        Transforme visitantes em clientes com <span class="text-gradient">Landing Pages de Alta Conversão</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Crio páginas profissionais na internet para pequenos negócios, comércios locais e profissionais liberais. Sem termos complicados e sem mensalidades abusivas: seu negócio pronto para receber clientes direto no WhatsApp todos os dias.
+                    </p>
+
+                    <!-- Botões de Ação (CTAs) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/5581993876217?text=Ol%C3%A1%21%20Vi%20o%20portf%C3%B3lio%20da%20Panther%20Studio%20e%20gostaria%20de%20um%20or%C3%A7amento." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-dark-950 font-extrabold text-base shadow-neon-strong transition-all transform hover:-translate-y-0.5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            Pedir Orçamento no WhatsApp
+                        </a>
+
+                        <a href="#servicos" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-dark-800/90 hover:bg-dark-700 border border-slate-700 hover:border-cyan-500/50 text-white font-semibold text-base transition-all">
+                            Conhecer Serviços
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Selos de Garantia Rápidos -->
+                    <div class="mt-10 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <p class="text-cyan-400 font-display font-bold text-xl sm:text-2xl">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Adaptado p/ Celular</p>
+                        </div>
+                        <div>
+                            <p class="text-cyan-400 font-display font-bold text-xl sm:text-2xl">Direto</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Botão p/ WhatsApp</p>
+                        </div>
+                        <div>
+                            <p class="text-cyan-400 font-display font-bold text-xl sm:text-2xl">Rápido</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Entrega Ágil no Ar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Visual / Mockup Interativo à Direita -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl blur opacity-30"></div>
+                        <div class="relative rounded-2xl bg-dark-800 border border-slate-700/80 overflow-hidden shadow-2xl">
+                            <!-- Barra superior estilo navegador -->
+                            <div class="px-4 py-3 bg-dark-950 border-b border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                </div>
+                                <div class="px-3 py-1 rounded-md bg-dark-800 text-[11px] text-slate-400 font-mono">
+                                    https://suaempresa.com.br
+                                </div>
+                                <span class="w-4"></span>
+                            </div>
+                            <!-- Imagem ilustrativa moderna de desenvolvimento web -->
+                            <div class="relative h-64 sm:h-72 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" 
+                                     alt="Design de Landing Page moderna e análise de resultados" 
+                                     onerror="this.src='https://placehold.co/800x600/0f172a/06b6d4?text=Panther+Studio+Web'"
+                                     class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent"></div>
+                                
+                                <!-- Card flutuante de conversão -->
+                                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-dark-900/90 backdrop-blur-md border border-cyan-500/30 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-slate-400">Foco em Resultados</p>
+                                            <p class="text-sm font-bold text-white">Mais contatos no seu WhatsApp</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 text-xs font-bold">Online 24h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO DE SERVIÇOS ==================== -->
+    <section id="servicos" class="py-20 lg:py-28 relative border-t border-slate-800/60 bg-dark-950/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Soluções Digitais</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                    O que a <span class="text-gradient">Panther Studio</span> cria para o seu negócio
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Escolha o formato ideal para destacar sua empresa na internet e transformar curiosos em clientes reais.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Serviço 1: Landing Pages -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col reveal">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
+                             alt="Landing Pages de Alta Conversão" 
+                             onerror="this.src='https://placehold.co/800x500/0f172a/22d3ee?text=Landing+Pages'"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cyan-500 text-dark-950 text-xs font-extrabold uppercase">
+                            Mais Procurado
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-white mb-3">
+                            Landing Pages de Alta Conversão
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5 flex-1">
+                            Páginas únicas e objetivas, desenhadas estrategicamente para apresentar uma oferta, serviço ou produto e levar o visitante direto para uma conversa ou agendamento no seu WhatsApp.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6 border-t border-slate-800 pt-4">
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Ideal para anúncios no Instagram e Google
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Botões estratégicos de contato imediato
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Texto persuasivo focado em fechamento
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/5581993876217?text=Ol%C3%A1%20Pedro%21%20Tenho%20interesse%20em%20criar%20uma%20Landing%20Page%20de%20Alta%20Convers%C3%A3o." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-dark-950 border border-cyan-500/30 font-bold text-sm text-center transition-all">
+                            Quero uma Landing Page
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Serviço 2: Sites Institucionais -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col reveal">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" 
+                             alt="Sites Institucionais Completos" 
+                             onerror="this.src='https://placehold.co/800x500/0f172a/3b82f6?text=Sites+Institucionais'"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold uppercase">
+                            Autoridade
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-white mb-3">
+                            Sites Institucionais Completos
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5 flex-1">
+                            A vitrine digital oficial da sua empresa. Apresente sua história, catálogo de serviços, galeria de fotos, depoimentos e localização no mapa para transmitir total confiança aos clientes.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6 border-t border-slate-800 pt-4">
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Presença profissional nas buscas do Google
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Integração com Google Maps e Redes Sociais
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Design exclusivo com a identidade da marca
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/5581993876217?text=Ol%C3%A1%20Pedro%21%20Gostaria%20de%20um%20or%C3%A7amento%20para%20um%20Site%20Institucional." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-dark-950 border border-cyan-500/30 font-bold text-sm text-center transition-all">
+                            Quero um Site Completo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Serviço 3: Otimização, Responsividade e Publicação -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col reveal">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" 
+                             alt="Otimização Mobile e Publicação na Nuvem" 
+                             onerror="this.src='https://placehold.co/800x500/0f172a/06b6d4?text=Mobile+e+Publicacao'"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-800 border border-cyan-500/40 text-cyan-300 text-xs font-bold uppercase">
+                            Performance
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-white mb-3">
+                            Otimização, Mobile &amp; Publicação
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5 flex-1">
+                            Mais de 85% dos clientes acessam pelo celular. Entrego seu site leve, rápido e publicado em servidores modernos de alta velocidade, sem você precisar pagar mensalidades caras de manutenção.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6 border-t border-slate-800 pt-4">
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Perfeito em celulares, tablets e computadores
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Certificado de segurança (cadeado HTTPS)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-cyan-400 font-bold">✓</span> Hospedagem moderna e econômica na nuvem
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/5581993876217?text=Ol%C3%A1%20Pedro%21%20Quero%20saber%20mais%20sobre%20a%20publica%C3%A7%C3%A3o%20e%20otimiza%C3%A7%C3%A3o%20de%20sites." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-dark-950 border border-cyan-500/30 font-bold text-sm text-center transition-all">
+                            Falar sobre meu Projeto
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== POR QUE TER UM SITE PROFISSIONAL ==================== -->
+    <section id="diferenciais" class="py-20 lg:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Vantagens Reais</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                    Por que não depender apenas do Instagram?
+                </h2>
+                <p class="text-slate-400 text-base">
+                    Redes sociais são ótimas para atrair atenção, mas é no seu site próprio que o cliente confia e fecha negócio.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Vendedor 24 Horas</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Mesmo quando você está dormindo ou ocupado atendendo, sua página explica seus serviços e capta contatos.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Autoridade no Google</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Quem procura por um serviço no Google confia muito mais em empresas que possuem um site bem estruturado.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Velocidade Extrema</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Sites pesados fazem o cliente desistir em 3 segundos. Desenvolvo páginas leves que abrem instantaneamente.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Direto no WhatsApp</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Sem formulários chatos. O cliente clica no botão e já cai no seu WhatsApp com uma mensagem pronta.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VITRINE DE MODELOS / PORTFÓLIO ==================== -->
+    <section id="portfolio" class="py-20 lg:py-28 border-t border-slate-800/60 bg-dark-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Vitrine de Projetos</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                        Modelos Demonstrativos
+                    </h2>
+                    <p class="text-slate-400 text-base mt-2 max-w-xl">
+                        Veja exemplos de estruturas que posso adaptar com as cores, fotos e textos da sua empresa. Clique para ver os detalhes.
+                    </p>
+                </div>
+
+                <!-- Botões de Filtro Interativo -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-cyan-500 text-dark-950 transition-all">
+                        Todos
+                    </button>
+                    <button data-filter="saude" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-dark-800 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                        Saúde &amp; Estética
+                    </button>
+                    <button data-filter="comercio" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-dark-800 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                        Comércio Local
+                    </button>
+                    <button data-filter="servicos" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-dark-800 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                        Serviços &amp; Consultoria
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Projetos -->
+            <div class="grid md:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- Projeto 1: Clínica & Estética -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden flex flex-col reveal" data-category="saude">
+                    <div class="relative h-56 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" 
+                             alt="Modelo Landing Page Clínica e Estética" 
+                             onerror="this.src='https://placehold.co/800x550/0f172a/22d3ee?text=Clinica+%26+Estetica'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/20 to-transparent"></div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-dark-900/85 backdrop-blur-md border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
+                            Saúde &amp; Estética
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Clínica &amp; Estética Avançada</h3>
+                        <p class="text-slate-400 text-sm mb-5 flex-1">
+                            Página elegante focada em apresentar tratamentos, resultados antes/depois e botão de agendamento rápido de avaliação.
+                        </p>
+                        <button onclick="openProjectModal(0)" 
+                                class="w-full py-3 rounded-xl bg-dark-700 hover:bg-cyan-500 text-white hover:text-dark-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Ver Detalhes do Modelo</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projeto 2: Comércio & Negócios Locais -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden flex flex-col reveal" data-category="comercio">
+                    <div class="relative h-56 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" 
+                             alt="Modelo Site para Comércio e Lojas Locais" 
+                             onerror="this.src='https://placehold.co/800x550/0f172a/3b82f6?text=Comercio+Local'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/20 to-transparent"></div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-dark-900/85 backdrop-blur-md border border-blue-500/30 text-blue-300 text-xs font-semibold">
+                            Comércio Local
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Comércio &amp; Vitrine de Produtos</h3>
+                        <p class="text-slate-400 text-sm mb-5 flex-1">
+                            Ideal para lojas físicas, pet shops e restaurantes: mostra produtos em destaque, horário de funcionamento, mapa e pedidos no WhatsApp.
+                        </p>
+                        <button onclick="openProjectModal(1)" 
+                                class="w-full py-3 rounded-xl bg-dark-700 hover:bg-cyan-500 text-white hover:text-dark-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Ver Detalhes do Modelo</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projeto 3: Prestadores de Serviços & Consultoria -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden flex flex-col reveal" data-category="servicos">
+                    <div class="relative h-56 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" 
+                             alt="Modelo Landing Page Assistência Técnica e Serviços" 
+                             onerror="this.src='https://placehold.co/800x550/0f172a/06b6d4?text=Prestadores+de+Servicos'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/20 to-transparent"></div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-dark-900/85 backdrop-blur-md border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
+                            Serviços &amp; Consultoria
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Assistência Técnica &amp; Serviços</h3>
+                        <p class="text-slate-400 text-sm mb-5 flex-1">
+                            Perfeito para técnicos, advogados, contadores e autônomos: lista especialidades, selos de garantia e botão de orçamento urgente.
+                        </p>
+                        <button onclick="openProjectModal(2)" 
+                                class="w-full py-3 rounded-xl bg-dark-700 hover:bg-cyan-500 text-white hover:text-dark-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Ver Detalhes do Modelo</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROCESSO DE CRIAÇÃO (PASSO A PASSO) ==================== -->
+    <section id="processo" class="py-20 lg:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Simples e Transparente</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                    Como funciona a criação do seu site?
+                </h2>
+                <p class="text-slate-400 text-base">
+                    Um processo prático em 4 passos para você ter sua página no ar sem dor de cabeça.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Passo 1 -->
+                <div class="glass-card p-6 rounded-2xl relative reveal">
+                    <span class="font-display font-extrabold text-4xl text-cyan-500/20 absolute top-4 right-5">01</span>
+                    <div class="w-10 h-10 rounded-full bg-cyan-500 text-dark-950 font-extrabold flex items-center justify-center mb-4">1</div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Conversa Rápida</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Você me conta pelo WhatsApp o que sua empresa faz, quem é seu público e me envia sua logo ou fotos (se tiver).
+                    </p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="glass-card p-6 rounded-2xl relative reveal">
+                    <span class="font-display font-extrabold text-4xl text-cyan-500/20 absolute top-4 right-5">02</span>
+                    <div class="w-10 h-10 rounded-full bg-cyan-500 text-dark-950 font-extrabold flex items-center justify-center mb-4">2</div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Design e Estrutura</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Desenvolvo o visual completo da página, organizando os textos e botões para convencer o visitante a entrar em contato.
+                    </p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="glass-card p-6 rounded-2xl relative reveal">
+                    <span class="font-display font-extrabold text-4xl text-cyan-500/20 absolute top-4 right-5">03</span>
+                    <div class="w-10 h-10 rounded-full bg-cyan-500 text-dark-950 font-extrabold flex items-center justify-center mb-4">3</div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Revisão e Ajustes</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Envio um link de teste para você visualizar no seu celular e computador, ajustando qualquer detalhe até ficar perfeito.
+                    </p>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="glass-card p-6 rounded-2xl relative reveal">
+                    <span class="font-display font-extrabold text-4xl text-cyan-500/20 absolute top-4 right-5">04</span>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-dark-950 font-extrabold flex items-center justify-center mb-4">4</div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Site no Ar!</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Publico sua página oficialmente na internet e te entrego o link pronto para divulgar no Instagram, Google e cartões.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOBRE MIM & CONTATO RÁPIDO ==================== -->
+    <section id="sobre" class="py-20 lg:py-28 border-t border-slate-800/60 bg-dark-950/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna Sobre Pedro Dutra -->
+                <div class="lg:col-span-6 reveal">
+                    <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Quem está por trás da Panther Studio</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-5">
+                        Visão comercial unida à tecnologia moderna
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed mb-4">
+                        Olá! Eu sou <strong class="text-white">Pedro Dutra</strong>, desenvolvedor web e fundador da <strong class="text-cyan-400">Panther Studio</strong>.
+                    </p>
+                    <p class="text-slate-400 text-base leading-relaxed mb-6">
+                        Com anos de experiência prática em atendimento ao cliente, vendas e suporte técnico — aliados à minha formação em Desenvolvimento de Sistemas — eu entendo que um site bonito não basta: ele precisa <strong class="text-slate-200">ajudar você a vender e atender melhor</strong>. Meu compromisso é entregar um trabalho honesto, ágil e com comunicação clara do início ao fim.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 rounded-xl bg-dark-800/80 border border-slate-800">
+                            <p class="text-cyan-400 font-bold text-sm">Atendimento Direto</p>
+                            <p class="text-xs text-slate-400 mt-1">Você fala direto comigo, sem intermediários ou burocracia.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-dark-800/80 border border-slate-800">
+                            <p class="text-cyan-400 font-bold text-sm">Preço Justo</p>
+                            <p class="text-xs text-slate-400 mt-1">Pacotes acessíveis pensados para impulsionar pequenos negócios.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Formulário Gerador de Orçamento via WhatsApp -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="glass-card p-6 sm:p-8 rounded-2xl border border-cyan-500/25 shadow-neon">
+                        <h3 class="font-display font-bold text-2xl text-white mb-2">
+                            Solicite seu Orçamento Sem Compromisso
+                        </h3>
+                        <p class="text-sm text-slate-400 mb-6">
+                            Preencha os campos abaixo e eu já abro o WhatsApp com os dados do seu projeto prontos para conversarmos.
+                        </p>
+
+                        <form id="whatsapp-form" class="space-y-4">
+                            <div>
+                                <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Seu Nome</label>
+                                <input type="text" id="client-name" required placeholder="Ex: João Silva"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors text-sm">
+                            </div>
+
+                            <div>
+                                <label for="client-business" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nome da Empresa ou Ramo</label>
+                                <input type="text" id="client-business" required placeholder="Ex: Barbearia Estilo / Clínica Odontológica"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors text-sm">
+                            </div>
+
+                            <div>
+                                <label for="project-type" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">O que você precisa?</label>
+                                <select id="project-type"
+                                        class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 transition-colors text-sm">
+                                    <option value="Landing Page de Alta Conversão">Landing Page de Alta Conversão (Página Única)</option>
+                                    <option value="Site Institucional Completo">Site Institucional Completo</option>
+                                    <option value="Modelo Demonstrativo do Portfólio">Quero adaptar um dos Modelos do Portfólio</option>
+                                    <option value="Outro / Não sei qual escolher">Ainda não sei, gostaria de uma recomendação</option>
+                                </select>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-dark-950 font-extrabold text-base shadow-neon transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                                Enviar para o WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-dark-950 border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                <span class="font-display font-bold text-white">PANTHER STUDIO</span>
+                <span>• Desenvolvido por Pedro Dutra</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <span>Paulista / PE — Atendimento para todo o Brasil</span>
+                <a href="https://wa.me/5581993876217" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-medium">
+                    (81) 9387-6217
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <a href="https://wa.me/5581993876217?text=Ol%C3%A1%21%20Vi%20o%20portf%C3%B3lio%20da%20Panther%20Studio%20e%20gostaria%20de%20um%20or%C3%A7amento." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Falar no WhatsApp"
+       class="whatsapp-pulse fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+
+    <!-- ==================== MODAL DE DETALHES DO PORTFÓLIO ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-dark-950/85 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-dark-800 border border-cyan-500/30 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl transform transition-all my-auto">
+            <div class="relative h-56">
+                <img id="modal-img" src="" alt="Preview do Modelo" class="w-full h-full object-cover">
+                <button onclick="closeProjectModal()" aria-label="Fechar"
+                        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-dark-950/80 text-white hover:text-cyan-400 flex items-center justify-center font-bold cursor-pointer">
+                    ✕
+                </button>
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-800 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+            <div class="p-6 sm:p-7">
+                <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-cyan-400"></span>
+                <h3 id="modal-title" class="font-display font-bold text-2xl text-white mt-1 mb-3"></h3>
+                <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed mb-4"></p>
+                
+                <div class="bg-dark-900/80 rounded-xl p-4 border border-slate-700/70 mb-6">
+                    <p class="text-xs font-bold uppercase text-slate-400 mb-2">O que este modelo inclui:</p>
+                    <ul id="modal-features" class="space-y-1.5 text-sm text-slate-200"></ul>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-dark-950 font-extrabold text-sm text-center shadow-neon">
+                        Quero um Site Nesse Estilo
+                    </a>
+                    <button onclick="closeProjectModal()"
+                            class="py-3.5 px-5 rounded-xl bg-dark-700 hover:bg-slate-600 text-white font-semibold text-sm cursor-pointer">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+    <script>
+        // Função utilitária para garantir que a rolagem da página nunca fique travada
+        function unlockPageScroll() {
+            document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
+            document.body.style.touchAction = 'auto';
+        }
+
+        // 1. Controle do Menu Mobile e Navegação Suave
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileMenu.classList.toggle('hidden');
+                unlockPageScroll();
+            });
+        }
+
+        // Fecha o menu mobile, libera o scroll e rola suavemente ao clicar em qualquer link âncora
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                
+                if (mobileMenu) {
+                    mobileMenu.classList.add('hidden');
+                }
+                unlockPageScroll();
+
+                if (targetId && targetId.length > 1) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Fecha o menu mobile se o usuário tocar fora dele
+        document.addEventListener('click', (e) => {
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    mobileMenu.classList.add('hidden');
+                    unlockPageScroll();
+                }
+            }
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Filtro Interativo dos Modelos de Portfólio
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Atualizar estilo dos botões
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-cyan-500', 'text-dark-950', 'font-bold');
+                    b.classList.add('bg-dark-800', 'text-slate-300', 'font-semibold');
+                });
+                btn.classList.remove('bg-dark-800', 'text-slate-300', 'font-semibold');
+                btn.classList.add('bg-cyan-500', 'text-dark-950', 'font-bold');
+
+                const filter = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Dados e Lógica do Modal de Pré-visualização de Projetos
+        const projectsData = [
+            {
+                category: 'Saúde, Beleza & Estética',
+                title: 'Modelo Clínica & Estética Avançada',
+                img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80',
+                desc: 'Ideal para clínicas odontológicas, estéticas, barbearias e salões. Projetado para transmitir limpeza, sofisticação e facilitar o agendamento direto pelo celular.',
+                features: [
+                    '✓ Vitrine clara de procedimentos e especialidades',
+                    '✓ Seção de depoimentos reais de clientes satisfeitos',
+                    '✓ Botão de agendamento rápido direto no WhatsApp',
+                    '✓ Mapa de localização integrado para facilitar a chegada'
+                ],
+                whatsappText: 'Olá Pedro! Gostei do modelo de Clínica & Estética do portfólio da Panther Studio e gostaria de um orçamento.'
+            },
+            {
+                category: 'Comércio & Negócios Locais',
+                title: 'Modelo Comércio & Vitrine de Produtos',
+                img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
+                desc: 'Criado para lojas de roupas, pet shops, lanchonetes e comércios de bairro que querem aparecer no Google e receber pedidos sem pagar taxas de aplicativos.',
+                features: [
+                    '✓ Catálogo visual dos produtos mais vendidos',
+                    '✓ Horário de atendimento e endereço em destaque',
+                    '✓ Links diretos para Instagram e WhatsApp de vendas',
+                    '✓ Carregamento ultra rápido no 4G do celular'
+                ],
+                whatsappText: 'Olá Pedro! Gostei do modelo para Comércio Local do portfólio da Panther Studio e gostaria de um orçamento.'
+            },
+            {
+                category: 'Serviços & Consultoria',
+                title: 'Modelo Assistência Técnica & Autônomos',
+                img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80',
+                desc: 'Perfeito para assistências técnicas, eletricistas, advogados, contadores e consultores que precisam passar confiança imediata para fechar orçamentos.',
+                features: [
+                    '✓ Lista objetiva de problemas resolvidos e serviços',
+                    '✓ Selos de garantia, experiência e atendimento rápido',
+                    '✓ Perguntas frequentes (FAQ) para tirar dúvidas comuns',
+                    '✓ Botão de chamada urgente para atendimento imediato'
+                ],
+                whatsappText: 'Olá Pedro! Gostei do modelo de Prestadores de Serviços do portfólio da Panther Studio e gostaria de um orçamento.'
+            }
+        ];
+
+        const modal = document.getElementById('project-modal');
+
+        function openProjectModal(index) {
+            const project = projectsData[index];
+            document.getElementById('modal-img').src = project.img;
+            document.getElementById('modal-category').textContent = project.category;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.desc;
+            
+            const featuresList = document.getElementById('modal-features');
+            featuresList.innerHTML = project.features.map(f => `<li>${f}</li>`).join('');
+            
+            const waUrl = `https://wa.me/5581993876217?text=${encodeURIComponent(project.whatsappText)}`;
+            document.getElementById('modal-whatsapp-link').href = waUrl;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            unlockPageScroll();
+        }
+
+        // Fechar modal ao clicar fora da caixa ou pressionar ESC
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // 4. Formulário que monta a mensagem e abre o WhatsApp
+        document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const business = document.getElementById('client-business').value.trim();
+            const type = document.getElementById('project-type').value;
+
+            const message = `Olá Pedro! Me chamo *${name}* (${business}). Vi o portfólio da *Panther Studio* e gostaria de solicitar um orçamento para: *${type}*.`;
+            const url = `https://wa.me/5581993876217?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        // 5. Animação suave de entrada ao rolar a página
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
